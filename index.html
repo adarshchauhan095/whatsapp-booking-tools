@@ -1,37 +1,32 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free WhatsApp Booking Tools for Clinics, Salons & Local Businesses</title>
-<meta name="description" content="Free WhatsApp link generator, appointment message generator and Google review request generator for clinics, salons and local businesses. No signup.">
-<style>body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#111}
-.wrap{max-width:720px;margin:0 auto;padding:28px 16px 48px}.card{background:#fff;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}input,textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #d7dbe0;border-radius:10px;font-size:16px}
-button{margin-top:14px;padding:12px 18px;border:0;border-radius:10px;background:#25d366;color:#fff;font-weight:700;cursor:pointer}
-.out{word-break:break-all;background:#f0f4f1;border-radius:10px;padding:12px;margin-top:12px;font-size:14px;white-space:pre-wrap}
-.cta{background:#111;color:#fff}.cta a{color:#25d366;font-weight:700}</style></head><body><div class="wrap">
-<h1>Free WhatsApp tools for appointment businesses</h1>
-<p>No signup, no app. Make your booking link, appointment message and review request in seconds.</p>
-
-<div class="card"><h2>1. WhatsApp booking link generator</h2>
-<label>Business WhatsApp number (country code + number)</label><input id="num" placeholder="919876543210">
-<label>Pre-filled message</label><textarea id="msg" rows="2">Hello, I want to book an appointment.</textarea>
-<button onclick="genLink()">Generate link</button><div class="out" id="linkOut">Your link will appear here.</div></div>
-
-<div class="card"><h2>2. Appointment confirmation message</h2>
-<label>Customer name</label><input id="cname" placeholder="Rahul">
-<label>Service</label><input id="cservice" placeholder="Dental cleaning">
-<label>Date & time</label><input id="cdt" placeholder="Tomorrow, 11:00 AM">
-<button onclick="genMsg()">Generate message</button><div class="out" id="msgOut">Your message will appear here.</div></div>
-
-<div class="card"><h2>3. Google review request message</h2>
-<label>Customer name</label><input id="rname" placeholder="Priya">
-<label>Your Google review link</label><input id="rlink" placeholder="https://g.page/r/...">
-<button onclick="genReview()">Generate message</button><div class="out" id="revOut">Your message will appear here.</div></div>
-
-<div class="card cta"><h2>Want the full booking page?</h2>
-<p>Booking page template + 60 WhatsApp message templates + enquiry/finance trackers. One-time payment, automatic download, no monthly fee.</p>
-<p><a href="https://buy.polar.sh/polar_cl_wYnqzqZhflMrm1cv68JFoviJpFCbo1o9EXXbU0VqeNU">Get the WhatsApp Booking Bundle →</a></p></div>
-</div><script>
-function genLink(){const n=num.value.replace(/\D/g,"");linkOut.textContent=n?("https://wa.me/"+n+"?text="+encodeURIComponent(msg.value)):"Enter a valid number with country code."}
-function genMsg(){msgOut.textContent=`Hi ${cname.value||"there"}, your ${cservice.value||"appointment"} is confirmed for ${cdt.value||"your selected time"}. Reply here if you need to reschedule.`}
-function genReview(){revOut.textContent=`Hi ${rname.value||"there"}, thanks for visiting us! A 30-second Google review helps us a lot: ${rlink.value||"[your review link]"}`}
-</script></body></html>
+<title>Free WhatsApp Booking Tools for Clinics, Salons & Local Businesses</title><meta name="description" content="Free WhatsApp link generator, appointment reminder messages and Google review request generator for clinics, salons and local businesses. No signup.">
+<link rel="canonical" href="https://adarshchauhan095.github.io/whatsapp-booking-tools/">
+<meta property="og:title" content="Free WhatsApp Booking Tools for Clinics, Salons & Local Businesses"><meta property="og:description" content="Free WhatsApp link generator, appointment reminder messages and Google review request generator for clinics, salons and local businesses. No signup.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://adarshchauhan095.github.io/whatsapp-booking-tools/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these WhatsApp tools really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every generator on this site is free, needs no signup, and runs entirely in your browser."}}, {"@type": "Question", "name": "Do my customers need an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. WhatsApp links open the WhatsApp app your customers already have, with the message pre-filled."}}, {"@type": "Question", "name": "What is the paid bundle?", "acceptedAnswer": {"@type": "Answer", "text": "A ready-made booking page template with 60 message templates and trackers, delivered automatically after a one-time payment."}}]}</script>
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#14181d;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 56px}nav{font-size:14px;margin-bottom:18px}nav a{color:#0b7a43;text-decoration:none;font-weight:600;margin-right:14px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 10px}h2{font-size:20px;margin:26px 0 8px}.sub{color:#4a5568;font-size:17px}
+.card{background:#fff;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}input,textarea,select{width:100%;padding:11px;border:1px solid #d7dbe0;border-radius:10px;font-size:16px;background:#fff}
+button{margin-top:14px;padding:12px 18px;border:0;border-radius:10px;background:#1faa59;color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+button.copy{background:#111}.out{word-break:break-word;background:#f0f7f2;border:1px solid #d9ecdf;border-radius:10px;padding:12px;margin-top:12px;font-size:15px;white-space:pre-wrap}
+.cta{background:#111;color:#fff}.cta a{display:inline-block;background:#25d366;color:#062b16;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;margin-top:8px}
+ul{padding-left:20px}.faq p{margin:6px 0 14px}.small{font-size:13px;color:#667085}footer{margin-top:36px;font-size:13px;color:#667085}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.tile{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.05)}.tile a{color:#0b7a43;font-weight:700;text-decoration:none}</style></head><body><div class="wrap"><nav><a href="./">All free tools</a><a href="whatsapp-link-generator.html">WhatsApp link generator</a><a href="appointment-reminder-message.html">Appointment messages</a><a href="google-review-request-message.html">Review request</a></nav>
+<h1>Free WhatsApp tools for appointment businesses</h1><p class="sub">No signup, no app. Make your booking link, appointment messages and review request in seconds.</p>
+<div class="grid">
+<div class="tile"><a href="whatsapp-link-generator.html">WhatsApp link generator</a><p>Create a wa.me booking link with a pre-filled message for your clinic, salon or shop.</p></div>
+<div class="tile"><a href="appointment-reminder-message.html">Appointment confirmation &amp; reminder messages</a><p>Copy-paste WhatsApp messages that reduce no-shows.</p></div>
+<div class="tile"><a href="google-review-request-message.html">Google review request message</a><p>Ask happy customers for a review on WhatsApp, politely.</p></div>
+<div class="tile"><a href="whatsapp-booking-page.html">WhatsApp booking page</a><p>How a one-tap booking page works — no app, no monthly fee.</p></div>
+</div>
+<h2>Why WhatsApp booking?</h2>
+<p>Most local customers already use WhatsApp every day. A booking link or page lets them pick a service and time and land in your WhatsApp with the message already typed — no app download, no account, no phone call during busy hours. You reply to confirm, and the whole conversation stays in one thread.</p>
+<div class="card cta"><h2 style="margin-top:0">Want the full booking page?</h2>
+<p>Booking page template + 60 WhatsApp message templates + enquiry &amp; finance trackers. One-time payment, automatic download, no monthly fee, no app for your customers.</p>
+<a href="https://buy.polar.sh/polar_cl_wYnqzqZhflMrm1cv68JFoviJpFCbo1o9EXXbU0VqeNU">Get the WhatsApp Booking Bundle &rarr;</a></div>
+<div class="faq"><h2>Frequently asked questions</h2><h3>Are these WhatsApp tools really free?</h3><p>Yes. Every generator on this site is free, needs no signup, and runs entirely in your browser.</p><h3>Do my customers need an app?</h3><p>No. WhatsApp links open the WhatsApp app your customers already have, with the message pre-filled.</p><h3>What is the paid bundle?</h3><p>A ready-made booking page template with 60 message templates and trackers, delivered automatically after a one-time payment.</p></div>
+<footer>Free tools for clinics, salons, dentists, tutors and local appointment businesses. No signup. Your inputs stay in your browser — nothing is uploaded.</footer></div></body></html>
