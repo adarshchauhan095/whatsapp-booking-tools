@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — DashCore Admin</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">Dash<span>Core</span></div>
+    <nav class="side-nav">
+      <div class="label">Main menu</div>
+      <a href="index.html" class="active">▦ Dashboard</a>
+      <a href="tables.html" class="">☰ Tables<span class="badge">12</span></a>
+      <a href="forms.html" class="">✎ Forms</a>
+      <a href="settings.html" class="">⚙ Settings</a>
+      <a href="login.html" class="">⏻ Login</a>
+      <div class="label">General</div>
+      <a href="index.html">◔ Analytics</a>
+      <a href="tables.html">▤ Reports</a>
+      <a href="settings.html">? Help &amp; support</a>
+    </nav>
+    <div class="side-user">
+      <div class="avatar">AD</div>
+      <div><b>Admin User</b><span>admin@company.com</span></div>
+    </div>
+  </aside>
+  <div class="overlay"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" aria-label="Open menu">☰</button>
+      <h1>Dashboard</h1>
+      <div class="search"><input type="search" placeholder="Search anything..."></div>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">🌙</button>
+      <button class="icon-btn" aria-label="Notifications" onclick="dashToast('You have 3 new notifications (demo).')">🔔<span class="dot"></span></button>
+      <div class="avatar">AD</div>
+    </header>
+    <main class="content">
+      <div class="grid grid-4" style="margin-bottom:22px">
+        <div class="card stat"><div><span class="sub">Total revenue</span><div class="value">$128,430</div><span class="delta up">▲ 12.5%</span> <span class="sub">vs last month</span></div><div class="icon i-blue">$</div></div>
+        <div class="card stat"><div><span class="sub">Total orders</span><div class="value">8,642</div><span class="delta up">▲ 8.2%</span> <span class="sub">vs last month</span></div><div class="icon i-green">🛒</div></div>
+        <div class="card stat"><div><span class="sub">Active users</span><div class="value">24,918</div><span class="delta up">▲ 4.6%</span> <span class="sub">vs last month</span></div><div class="icon i-amber">👥</div></div>
+        <div class="card stat"><div><span class="sub">Conversion rate</span><div class="value">3.42%</div><span class="delta down">▼ 0.4%</span> <span class="sub">vs last month</span></div><div class="icon i-pink">%</div></div>
+      </div>
+      <div class="grid grid-main" style="margin-bottom:22px">
+        <div class="card">
+          <h3>Revenue overview</h3><span class="sub">Revenue vs expenses, this year (in $ thousands)</span>
+          <div class="chart-box"><canvas id="salesChart"></canvas></div>
+          <div class="chart-fallback">Charts need internet once (Chart.js CDN). Connect and reload to view graphs.</div>
+        </div>
+        <div class="card">
+          <h3>Traffic sources</h3><span class="sub">Where visitors come from</span>
+          <div class="chart-box"><canvas id="trafficChart"></canvas></div>
+          <div class="chart-fallback">Charts need internet once (Chart.js CDN). Connect and reload to view graphs.</div>
+        </div>
+      </div>
+      <div class="grid grid-main">
+        <div class="card">
+          <h3>Recent orders</h3><span class="sub">Latest transactions across your store</span>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>#ORD-9041</td><td>Aarav Shah</td><td>$249.00</td><td><span class="pill green">Completed</span></td></tr>
+              <tr><td>#ORD-9040</td><td>Emily Carter</td><td>$1,120.50</td><td><span class="pill amber">Processing</span></td></tr>
+              <tr><td>#ORD-9039</td><td>Rohan Verma</td><td>$89.99</td><td><span class="pill green">Completed</span></td></tr>
+              <tr><td>#ORD-9038</td><td>Sofia Martinez</td><td>$560.00</td><td><span class="pill blue">Shipped</span></td></tr>
+              <tr><td>#ORD-9037</td><td>Kabir Singh</td><td>$42.25</td><td><span class="pill red">Cancelled</span></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <h3>Monthly goals</h3><span class="sub">Progress towards targets</span>
+          <div style="margin-top:18px">
+            <div class="list-row" style="border:0;padding:0"><span>Sales target</span><b>82%</b></div>
+            <div class="progress"><i style="width:82%"></i></div>
+            <div class="list-row" style="border:0;padding:0"><span>New customers</span><b>64%</b></div>
+            <div class="progress"><i style="width:64%"></i></div>
+            <div class="list-row" style="border:0;padding:0"><span>Support tickets solved</span><b>91%</b></div>
+            <div class="progress"><i style="width:91%"></i></div>
+          </div>
+          <h3 style="margin-top:10px">Top products</h3>
+          <div class="list-row"><span>Wireless Headphones</span><b>$18,240</b></div>
+          <div class="list-row"><span>Smart Watch Series 5</span><b>$14,905</b></div>
+          <div class="list-row"><span>Mechanical Keyboard</span><b>$9,612</b></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

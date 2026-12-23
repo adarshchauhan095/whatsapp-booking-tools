@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forms — DashCore Admin</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">Dash<span>Core</span></div>
+    <nav class="side-nav">
+      <div class="label">Main menu</div>
+      <a href="index.html" class="">▦ Dashboard</a>
+      <a href="tables.html" class="">☰ Tables<span class="badge">12</span></a>
+      <a href="forms.html" class="active">✎ Forms</a>
+      <a href="settings.html" class="">⚙ Settings</a>
+      <a href="login.html" class="">⏻ Login</a>
+      <div class="label">General</div>
+      <a href="index.html">◔ Analytics</a>
+      <a href="tables.html">▤ Reports</a>
+      <a href="settings.html">? Help &amp; support</a>
+    </nav>
+    <div class="side-user">
+      <div class="avatar">AD</div>
+      <div><b>Admin User</b><span>admin@company.com</span></div>
+    </div>
+  </aside>
+  <div class="overlay"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" aria-label="Open menu">☰</button>
+      <h1>Forms</h1>
+      <div class="search"><input type="search" placeholder="Search anything..."></div>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">🌙</button>
+      <button class="icon-btn" aria-label="Notifications" onclick="dashToast('You have 3 new notifications (demo).')">🔔<span class="dot"></span></button>
+      <div class="avatar">AD</div>
+    </header>
+    <main class="content">
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Add new product</h3><span class="sub">Demo form — connect your backend to save data.</span>
+          <form data-demo="Product saved successfully (demo)." style="margin-top:20px">
+            <label>Product name</label><input required placeholder="e.g. Wireless Headphones">
+            <div class="form-row">
+              <div><label>Price ($)</label><input type="number" min="0" step="0.01" required placeholder="99.00"></div>
+              <div><label>Stock</label><input type="number" min="0" required placeholder="50"></div>
+            </div>
+            <label>Category</label>
+            <select><option>Electronics</option><option>Clothing</option><option>Home &amp; Living</option><option>Beauty</option><option>Other</option></select>
+            <label>Description</label><textarea rows="3" placeholder="Short product description..."></textarea>
+            <label class="check"><input type="checkbox" checked> Publish immediately</label>
+            <button class="btn btn-primary" type="submit">Save product</button>
+            <button class="btn btn-ghost" type="reset">Reset</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Invite team member</h3><span class="sub">Send an invitation with a role.</span>
+          <form data-demo="Invitation sent (demo)." style="margin-top:20px">
+            <label>Full name</label><input required placeholder="e.g. Jordan Lee">
+            <label>Email address</label><input type="email" required placeholder="name@company.com">
+            <label>Role</label>
+            <select><option>Admin</option><option>Manager</option><option>Editor</option><option>Viewer</option></select>
+            <label>Welcome message</label><textarea rows="3" placeholder="Optional message..."></textarea>
+            <button class="btn btn-primary" type="submit">Send invitation</button>
+          </form>
+          <h3 style="margin-top:28px">Quick preferences</h3>
+          <div class="list-row"><span>Email notifications</span><label class="switch"><input type="checkbox" checked><i></i></label></div>
+          <div class="list-row"><span>Weekly report</span><label class="switch"><input type="checkbox" checked><i></i></label></div>
+          <div class="list-row"><span>Marketing updates</span><label class="switch"><input type="checkbox"><i></i></label></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

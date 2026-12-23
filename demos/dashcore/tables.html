@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tables — DashCore Admin</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">Dash<span>Core</span></div>
+    <nav class="side-nav">
+      <div class="label">Main menu</div>
+      <a href="index.html" class="">▦ Dashboard</a>
+      <a href="tables.html" class="active">☰ Tables<span class="badge">12</span></a>
+      <a href="forms.html" class="">✎ Forms</a>
+      <a href="settings.html" class="">⚙ Settings</a>
+      <a href="login.html" class="">⏻ Login</a>
+      <div class="label">General</div>
+      <a href="index.html">◔ Analytics</a>
+      <a href="tables.html">▤ Reports</a>
+      <a href="settings.html">? Help &amp; support</a>
+    </nav>
+    <div class="side-user">
+      <div class="avatar">AD</div>
+      <div><b>Admin User</b><span>admin@company.com</span></div>
+    </div>
+  </aside>
+  <div class="overlay"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" aria-label="Open menu">☰</button>
+      <h1>Tables</h1>
+      <div class="search"><input type="search" placeholder="Search anything..."></div>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">🌙</button>
+      <button class="icon-btn" aria-label="Notifications" onclick="dashToast('You have 3 new notifications (demo).')">🔔<span class="dot"></span></button>
+      <div class="avatar">AD</div>
+    </header>
+    <main class="content">
+      <div class="card" style="margin-bottom:22px">
+        <h3>Orders</h3><span class="sub">Search filters the table instantly — try a name or status.</span>
+        <input id="table-filter" type="search" placeholder="Filter orders..." style="margin:16px 0 4px;max-width:340px">
+        <div class="table-wrap"><table id="data-table">
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody>
+              <tr><td>#ORD-9041</td><td>Aarav Shah</td><td>Wireless Headphones</td><td>$249.00</td><td><span class="pill green">Completed</span></td><td>22 Dec 2026</td></tr>
+              <tr><td>#ORD-9040</td><td>Emily Carter</td><td>Laptop Stand Pro</td><td>$1,120.50</td><td><span class="pill amber">Processing</span></td><td>22 Dec 2026</td></tr>
+              <tr><td>#ORD-9039</td><td>Rohan Verma</td><td>USB-C Hub 7-in-1</td><td>$89.99</td><td><span class="pill green">Completed</span></td><td>21 Dec 2026</td></tr>
+              <tr><td>#ORD-9038</td><td>Sofia Martinez</td><td>Smart Watch Series 5</td><td>$560.00</td><td><span class="pill blue">Shipped</span></td><td>21 Dec 2026</td></tr>
+              <tr><td>#ORD-9037</td><td>Kabir Singh</td><td>Phone Case</td><td>$42.25</td><td><span class="pill red">Cancelled</span></td><td>20 Dec 2026</td></tr>
+              <tr><td>#ORD-9036</td><td>Liam O'Brien</td><td>Mechanical Keyboard</td><td>$179.00</td><td><span class="pill green">Completed</span></td><td>20 Dec 2026</td></tr>
+              <tr><td>#ORD-9035</td><td>Ananya Iyer</td><td>4K Monitor 27 inch</td><td>$429.99</td><td><span class="pill amber">Processing</span></td><td>19 Dec 2026</td></tr>
+              <tr><td>#ORD-9034</td><td>Noah Williams</td><td>Ergonomic Chair</td><td>$349.00</td><td><span class="pill blue">Shipped</span></td><td>19 Dec 2026</td></tr>
+              <tr><td>#ORD-9033</td><td>Meera Nair</td><td>Bluetooth Speaker</td><td>$129.50</td><td><span class="pill green">Completed</span></td><td>18 Dec 2026</td></tr>
+              <tr><td>#ORD-9032</td><td>Lucas Brown</td><td>Webcam HD Pro</td><td>$99.00</td><td><span class="pill green">Completed</span></td><td>18 Dec 2026</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Weekly orders</h3><span class="sub">Orders per day, this week</span>
+          <div class="chart-box small"><canvas id="ordersChart"></canvas></div>
+          <div class="chart-fallback">Charts need internet once (Chart.js CDN). Connect and reload to view graphs.</div>
+        </div>
+        <div class="card">
+          <h3>Team members</h3><span class="sub">Who is online now</span>
+          <div class="list-row"><span><b>Sneha Patel</b><br><small>Sales manager</small></span><span class="pill green">Online</span></div>
+          <div class="list-row"><span><b>David Kim</b><br><small>Developer</small></span><span class="pill green">Online</span></div>
+          <div class="list-row"><span><b>Fatima Noor</b><br><small>Support lead</small></span><span class="pill amber">Away</span></div>
+          <div class="list-row"><span><b>Tom Becker</b><br><small>Designer</small></span><span class="pill red">Offline</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

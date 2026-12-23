@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — DashCore Admin</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="logo">Dash<span>Core</span></div>
+    <p>Sign in to your admin account</p>
+    <div class="demo-note">Demo login — any email &amp; password works, it opens the dashboard.</div>
+    <form id="login-form">
+      <label>Email address</label>
+      <input type="email" required placeholder="admin@company.com" autocomplete="email">
+      <label>Password</label>
+      <input type="password" required placeholder="••••••••" autocomplete="current-password">
+      <div class="list-row" style="border:0;padding:4px 0 16px">
+        <label class="check" style="margin:0"><input type="checkbox" checked> Remember me</label>
+        <a href="#" style="color:var(--brand);font-weight:600">Forgot password?</a>
+      </div>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+    <p class="login-note">New here? <a href="#" style="color:var(--brand);font-weight:600">Create an account</a></p>
+  </div>
+</div>
+<script src="assets/js/main.js"></script>
+<script>
+  // Demo only: replace with your real authentication endpoint.
+  document.getElementById("login-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    window.location.href = "index.html";
+  });
+</script>
+</body>
+</html>
