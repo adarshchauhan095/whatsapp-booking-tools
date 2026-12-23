@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroSite — AI Tools for Chat, Images, Writing & Voice</title>
+<meta name="description" content="NeuroSite is an all-in-one AI platform: chat assistant, image generator, AI writer and voice studio. Start free, no credit card required.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Neuro<span>Site</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#tools">AI Tools</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="#demo">Sign In</a>
+      <a class="btn btn-primary" href="#pricing">Start Free</a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <div class="wrap">
+    <span class="badge"><i></i> New: Voice Studio 2.0 is live</span>
+    <h1>Every AI tool your business needs, <span class="grad">in one place</span></h1>
+    <p>Chat, generate images, write content and create voiceovers with one subscription. No juggling five apps, no five bills — just type what you need.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#pricing">Start Free — No Card Needed</a>
+      <a class="btn btn-ghost" href="#demo">▶ Try the Live Demo</a>
+    </div>
+    <div class="hero-note">Free plan forever · Cancel anytime · Works in your browser</div>
+
+    <form class="prompt-box" id="heroForm">
+      <div class="prompt-row">
+        <input id="heroPrompt" type="text" placeholder="Ask AI anything… e.g. Write a product description for my shop" autocomplete="off">
+        <button class="send-btn" type="submit" aria-label="Send">➤</button>
+      </div>
+      <div class="chips">
+        <button type="button" class="chip" data-prompt="What are your pricing plans?">💳 Pricing plans</button>
+        <button type="button" class="chip" data-prompt="Generate an image of a coffee shop logo">🎨 Create an image</button>
+        <button type="button" class="chip" data-prompt="Write a blog intro about healthy habits">✍️ Write content</button>
+        <button type="button" class="chip" data-prompt="Can you transcribe my meeting audio?">🎙️ Voice tools</button>
+      </div>
+    </form>
+
+    <div class="stats">
+      <div class="stat"><b data-count="120" data-suffix="K+">0</b><span>Active users</span></div>
+      <div class="stat"><b data-count="4.9" data-suffix="/5">0</b><span>Average rating</span></div>
+      <div class="stat"><b data-count="38" data-suffix="M+">0</b><span>Creations generated</span></div>
+      <div class="stat"><b data-count="99.9" data-suffix="%">0</b><span>Uptime</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI TOOLS ============ -->
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-tag">AI Tools</div>
+    <h2 class="sec-title">Four powerful tools, <span class="grad">one subscription</span></h2>
+    <p class="sec-sub">Everything runs in your browser. Pick a tool, describe what you want, and get results in seconds.</p>
+    <div class="grid tools">
+      <div class="tool reveal">
+        <div class="ic">💬</div>
+        <h3>AI Chat Assistant</h3>
+        <p>Answers, ideas, summaries, code help and brainstorming — a smart assistant that remembers your conversation.</p>
+        <a class="try" data-prompt="Hello! What can you help me with?">Try it in the demo →</a>
+      </div>
+      <div class="tool reveal">
+        <div class="ic">🎨</div>
+        <h3>Image Generator</h3>
+        <p>Turn words into product photos, social posts, logos and illustrations in any style, ready to download.</p>
+        <a class="try" data-prompt="Generate an image of a modern bakery storefront">Try it in the demo →</a>
+      </div>
+      <div class="tool reveal">
+        <div class="ic">✍️</div>
+        <h3>AI Writer</h3>
+        <p>Blogs, ads, emails, captions and product descriptions written in your tone — then edited with one click.</p>
+        <a class="try" data-prompt="Write a caption for my clothing store sale">Try it in the demo →</a>
+      </div>
+      <div class="tool reveal">
+        <div class="ic">🎙️</div>
+        <h3>Voice Studio</h3>
+        <p>Transcribe meetings, generate natural voiceovers and dub videos into 30+ languages automatically.</p>
+        <a class="try" data-prompt="How does the voice studio work?">Try it in the demo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAT DEMO ============ -->
+<section id="demo" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-tag">Live Demo</div>
+    <h2 class="sec-title">Try the AI chat <span class="grad">right here</span></h2>
+    <p class="sec-sub">This demo runs in your browser with sample replies. Connect your own AI API key and it becomes a real assistant.</p>
+    <div class="chat-wrap reveal">
+      <div class="chat-head">
+        <div class="ava">N</div>
+        <div><b>NeuroSite Assistant</b><small>● Online</small></div>
+        <span class="demo-tag">DEMO MODE</span>
+      </div>
+      <div class="chat-body" id="chatBody"></div>
+      <form class="chat-input" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Type your message…" autocomplete="off">
+        <button class="send-btn" type="submit" aria-label="Send">➤</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-tag">How It Works</div>
+    <h2 class="sec-title">From idea to result in <span class="grad">three steps</span></h2>
+    <p class="sec-sub">No installs, no setup, no technical skills needed.</p>
+    <div class="grid steps">
+      <div class="step reveal"><div class="num">01</div><h3>Create your free account</h3><p>Sign up with email or Google in under a minute. The free plan needs no credit card.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>Describe what you need</h3><p>Type a prompt in plain language — an image, a blog post, a voiceover, or just a question.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>Download & publish</h3><p>Edit the result, download in high quality, and use it anywhere — website, social media or ads.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-tag">Pricing</div>
+    <h2 class="sec-title">Simple plans that <span class="grad">grow with you</span></h2>
+    <p class="sec-sub">Start free. Upgrade when you need more power. Cancel anytime.</p>
+    <div class="toggle">
+      <span id="lblMonthly">Monthly</span>
+      <div class="switch" id="priceSwitch" role="switch" aria-label="Toggle yearly billing"></div>
+      <span id="lblYearly" style="opacity:.5">Yearly</span>
+      <span class="save">Save ~20%</span>
+    </div>
+    <div class="grid plans">
+      <div class="plan reveal">
+        <h3>Free</h3><p class="desc">Explore every tool</p>
+        <div class="price">$<span class="amount" data-monthly="0" data-yearly="0">0</span><small class="per">/month</small></div>
+        <ul><li>50 AI chats / month</li><li>10 image generations</li><li>AI writer (basic)</li><li>Community support</li></ul>
+        <a class="btn btn-ghost" href="#demo">Start Free</a>
+      </div>
+      <div class="plan pop reveal">
+        <span class="pop-tag">MOST POPULAR</span>
+        <h3>Pro</h3><p class="desc">For creators & small businesses</p>
+        <div class="price">$<span class="amount" data-monthly="19" data-yearly="15">19</span><small class="per">/month</small></div>
+        <ul><li>Unlimited AI chats</li><li>500 image generations</li><li>AI writer + brand voice</li><li>Voice studio (10 hrs)</li><li>Priority speed</li><li>Email support</li></ul>
+        <a class="btn btn-primary" href="#demo">Go Pro</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Team</h3><p class="desc">For companies & agencies</p>
+        <div class="price">$<span class="amount" data-monthly="49" data-yearly="39">49</span><small class="per">/month</small></div>
+        <ul><li>Everything in Pro</li><li>5 team seats included</li><li>Shared workspaces</li><li>Admin controls & API access</li><li>Dedicated support</li></ul>
+        <a class="btn btn-ghost" href="#demo">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag">Testimonials</div>
+    <h2 class="sec-title">Loved by creators <span class="grad">everywhere</span></h2>
+    <p class="sec-sub">Sample testimonials — replace with your real customer reviews.</p>
+    <div class="grid testis">
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>"I cancelled three separate AI subscriptions. NeuroSite does chat, images and captions in one tab — my content week now takes one afternoon."</p><div class="who"><div class="ava">S</div><div><b>Sarah M.</b><small>Content Creator</small></div></div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>"Product photos and descriptions for our store used to take days. Now my team generates and publishes the same morning."</p><div class="who"><div class="ava">R</div><div><b>Rahul K.</b><small>E-commerce Owner</small></div></div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>"The voice studio alone is worth it — meeting transcripts and video voiceovers in Hindi and English, automatically."</p><div class="who"><div class="ava">A</div><div><b>Anita D.</b><small>Marketing Lead</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-tag">FAQ</div>
+    <h2 class="sec-title">Frequently asked <span class="grad">questions</span></h2>
+    <p class="sec-sub">Everything you need to know before you start.</p>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q"><span>Do I need a credit card for the free plan?</span><span>+</span></button><div class="faq-a"><div>No. The free plan is free forever with monthly limits, and no card is required to sign up.</div></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Which AI models power NeuroSite?</span><span>+</span></button><div class="faq-a"><div>We route each task to the best available model for chat, images, writing and voice, and upgrade automatically as new models launch.</div></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Can I use generated content commercially?</span><span>+</span></button><div class="faq-a"><div>Yes. Content you create on paid plans is yours to use commercially — websites, ads, products and client work.</div></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Can I cancel anytime?</span><span>+</span></button><div class="faq-a"><div>Yes, cancel in one click from settings. You keep access until the end of your billing period, and your creations stay downloadable.</div></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Is my data private?</span><span>+</span></button><div class="faq-a"><div>Your prompts and creations are private to your account and are never sold. Team workspaces add admin controls over sharing.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section>
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Start creating with AI today</h2>
+      <p>Join 120,000+ creators and businesses already saving hours every week. Your first creations are free.</p>
+      <a class="btn btn-primary" href="#pricing">Create Free Account</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#">Neuro<span>Site</span></a>
+        <p>All-in-one AI platform for chat, images, writing and voice. Built for creators, businesses and teams.</p>
+      </div>
+      <div><h4>Tools</h4><a href="#tools">AI Chat</a><a href="#tools">Image Generator</a><a href="#tools">AI Writer</a><a href="#tools">Voice Studio</a></div>
+      <div><h4>Company</h4><a href="#">About</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#">Contact</a></div>
+      <div><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Refund Policy</a></div>
+    </div>
+    <div class="copy">© 2026 NeuroSite. All rights reserved. Demo template — sample content.</div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

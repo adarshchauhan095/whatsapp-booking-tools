@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroSite — Documentation</title>
+<style>body{font-family:system-ui,sans-serif;background:#0d0f1f;color:#e8eaf8;max-width:860px;margin:0 auto;padding:48px 24px;line-height:1.7}h1,h2{color:#fff}code{background:#1a1d3a;padding:2px 7px;border-radius:6px}pre{background:#12142a;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px;overflow-x:auto}a{color:#06b6d4}</style>
+</head><body>
+<h1>NeuroSite — AI SaaS Website Template</h1>
+<p>Dark, modern landing page for launching an AI tool or SaaS, with a working in-browser chat demo. Pure HTML/CSS/JS — no build step, no dependencies.</p>
+
+<h2>Quick start</h2>
+<p>Open <code>index.html</code> in any browser. To publish, upload the folder to Netlify, Vercel, GitHub Pages or any static host.</p>
+
+<h2>Rebrand in minutes</h2>
+<p>Open <code>assets/css/style.css</code> and change two variables at the top:</p>
+<pre>:root{
+  --brand:#7c3aed;    /* primary color */
+  --brand-2:#06b6d4;  /* accent color  */
+}</pre>
+<p>Then replace the name "NeuroSite", headline, tool cards, pricing and testimonials in <code>index.html</code> with your own.</p>
+
+<h2>What's included</h2>
+<ul>
+<li>Hero with prompt-style input + suggestion chips (feeds the chat demo)</li>
+<li>AI tools grid — chat, image, writing, voice cards</li>
+<li>Working chat demo with typing indicator and sample replies (clearly marked DEMO MODE)</li>
+<li>How-it-works, pricing with monthly/yearly toggle, testimonials, FAQ accordion, CTA, footer</li>
+<li>Animated counters, scroll-reveal animations, mobile menu, fully responsive</li>
+</ul>
+
+<h2>Connecting a real AI API</h2>
+<p>The demo answers from <code>demoReply()</code> in <code>assets/js/main.js</code> — that function is the single hookup point. <strong>Never put an API key in front-end code.</strong> Create a small backend endpoint (Node, PHP, Python, or a serverless function) that holds your key and forwards requests:</p>
+<pre>// Front-end (replace demoReply call):
+const res = await fetch('/api/chat', {
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body: JSON.stringify({ message: userText })
+});
+const data = await res.json();   // { reply: "..." }</pre>
+<pre>// Your server then calls one of:
+// OpenAI:  POST https://api.openai.com/v1/chat/completions
+//          Authorization: Bearer YOUR_KEY, model e.g. "gpt-4o-mini"
+// Gemini:  POST https://generativelanguage.googleapis.com/v1beta/
+//          models/gemini-2.0-flash:generateContent?key=YOUR_KEY</pre>
+<p>Remove the "DEMO MODE" tag in <code>index.html</code> once live, and add rate limiting + login before charging users.</p>
+
+<h2>Pricing toggle</h2>
+<p>Each price has <code>data-monthly</code> and <code>data-yearly</code> attributes in <code>index.html</code> — edit those numbers and the toggle updates automatically. Connect the plan buttons to your checkout (Stripe, Razorpay, Polar, Lemon Squeezy, etc.).</p>
+
+<h2>Support</h2>
+<p>Message the author through the marketplace where you bought this template.</p>
+</body></html>
