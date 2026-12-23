@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart & Checkout — ShopCore</title>
+<meta name="description" content="ShopCore e-commerce template: storefront, cart and seller admin in pure HTML/CSS/JS.">
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar">Free shipping on orders over $75 &nbsp;·&nbsp; Easy 30-day returns</div>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html">Shop<span>Core</span></a>
+<button class="burger" aria-label="Menu">☰</button>
+<nav><a href="index.html" class="">Home</a><a href="shop.html" class="">Shop</a><a href="cart.html" class="active">Cart</a><a href="admin.html" class="">Seller Admin</a><a class="cart-link" href="cart.html">Cart<span class="cart-count">0</span></a></nav>
+</div></header>
+
+<section class="block"><div class="wrap">
+<div class="sec-head"><div><h2>Your Cart</h2><p>Review items, then checkout or order on WhatsApp.</p></div></div>
+<div class="cart-layout">
+<div class="panel"><h3 style="margin-bottom:8px">Items</h3><div id="cartItems"></div></div>
+<div>
+<div class="panel"><h3 style="margin-bottom:10px">Order Summary</h3><div id="summary"></div>
+<button class="btn accent" id="waOrder" style="width:100%;margin-top:14px">Order on WhatsApp</button>
+<p style="color:var(--muted);font-size:13px;margin-top:10px;text-align:center">or fill the checkout form below</p></div>
+<form class="panel" id="checkout" style="margin-top:20px"><h3>Checkout</h3>
+<label>Full name</label><input required name="name" placeholder="Your name">
+<label>Phone</label><input required name="phone" type="tel" placeholder="+91 ...">
+<label>Email</label><input required name="email" type="email" placeholder="you@example.com">
+<label>Delivery address</label><textarea required name="address" rows="3" placeholder="House, street, city, PIN"></textarea>
+<label>Payment method</label><select name="pay"><option>Cash on Delivery</option><option>UPI</option><option>Card</option></select>
+<button class="btn" style="width:100%;margin-top:18px" type="submit">Place Order</button>
+<p style="color:var(--muted);font-size:13px;margin-top:10px">Demo checkout — connect your payment gateway or backend as shown in the documentation.</p>
+</form>
+</div></div>
+</div></section>
+<footer class="site"><div class="wrap">
+<div class="f-grid">
+<div><h4>ShopCore</h4><p>Quality products for every category, delivered fast with easy returns.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html?cat=Fashion">Fashion</a><a href="shop.html?cat=Electronics">Electronics</a><a href="shop.html?cat=Home">Home</a><a href="shop.html?cat=Fitness">Fitness</a></div>
+<div><h4>Help</h4><a href="cart.html">Your Cart</a><a href="documentation.html">Documentation</a><a href="admin.html">Seller Admin</a></div>
+<div><h4>Contact</h4><p>support@yourstore.com<br>Mon–Sat, 9am–7pm</p></div>
+</div>
+<div class="copy">© 2026 Your Store. Built with the ShopCore template.</div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/919999999999?text=Hi!%20I%20have%20a%20question%20about%20a%20product." target="_blank" rel="noopener">WhatsApp Us</a>
+<script src="assets/js/store.js"></script>
+<script>
+function renderCart(){
+  const cart=getCart(),box=document.getElementById("cartItems");
+  if(!cart.length){box.innerHTML='<div class="empty">Your cart is empty.<br><br><a class="btn" href="shop.html">Browse Products</a></div>';}
+  else box.innerHTML=cart.map(i=>{const p=byId(i.id);return `<div class="cart-row">
+    <div class="cart-thumb" style="${grad(p)}">${p.name}</div>
+    <div class="grow"><b>${p.name}</b><br><span style="color:var(--muted)">${money(p.price)} each</span><br>
+    <button class="remove" onclick="changeQty(${p.id},0)">Remove</button></div>
+    <span class="qty"><button onclick="changeQty(${p.id},${i.qty-1})">−</button><input value="${i.qty}" onchange="changeQty(${p.id},parseInt(this.value)||1)"><button onclick="changeQty(${p.id},${i.qty+1})">+</button></span>
+    <b style="min-width:76px;text-align:right">${money(p.price*i.qty)}</b></div>`;}).join("");
+  const sub=cartSubtotal(),ship=sub===0?0:(sub>=FREE_SHIPPING_OVER?0:SHIPPING_FEE);
+  document.getElementById("summary").innerHTML=
+   `<div class="sum-row"><span>Subtotal</span><span>${money(sub)}</span></div>
+    <div class="sum-row"><span>Shipping</span><span class="${ship===0&&sub>0?"free-ship":""}">${sub===0?"—":ship===0?"FREE":money(ship)}</span></div>
+    ${sub>0&&ship>0?`<div class="sum-row"><span>Add ${money(FREE_SHIPPING_OVER-sub)} more for free shipping</span></div>`:""}
+    <div class="sum-row total"><span>Total</span><span>${money(sub+ship)}</span></div>`;
+  document.getElementById("waOrder").disabled=!cart.length;
+}
+function changeQty(id,q){setQty(id,q);renderCart();}
+document.getElementById("waOrder").onclick=()=>{
+  const lines=getCart().map(i=>{const p=byId(i.id);return `- ${p.name} x${i.qty} = ${money(p.price*i.qty)}`;});
+  const sub=cartSubtotal(),ship=sub>=FREE_SHIPPING_OVER?0:SHIPPING_FEE;
+  const msg="Hi! I want to order:\n"+lines.join("\n")+`\nShipping: ${ship===0?"FREE":money(ship)}\nTotal: ${money(sub+ship)}`;
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
+};
+document.getElementById("checkout").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!getCart().length){toast("Your cart is empty");return;}
+  const orderId="SC"+Date.now().toString().slice(-6);
+  localStorage.removeItem(CART_KEY);updateCartBadge();renderCart();e.target.reset();
+  toast("Order placed! Order ID "+orderId+" — we will confirm on call/WhatsApp.");
+});
+renderCart();
+</script></body></html>

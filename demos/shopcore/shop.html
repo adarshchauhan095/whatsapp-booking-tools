@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — ShopCore</title>
+<meta name="description" content="ShopCore e-commerce template: storefront, cart and seller admin in pure HTML/CSS/JS.">
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar">Free shipping on orders over $75 &nbsp;·&nbsp; Easy 30-day returns</div>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html">Shop<span>Core</span></a>
+<button class="burger" aria-label="Menu">☰</button>
+<nav><a href="index.html" class="">Home</a><a href="shop.html" class="active">Shop</a><a href="cart.html" class="">Cart</a><a href="admin.html" class="">Seller Admin</a><a class="cart-link" href="cart.html">Cart<span class="cart-count">0</span></a></nav>
+</div></header>
+
+<section class="block"><div class="wrap">
+<div class="sec-head"><div><h2>All Products</h2><p id="count"></p></div></div>
+<div class="toolbar">
+<input class="search" id="q" type="search" placeholder="Search products...">
+<select id="sort"><option value="pop">Sort: Popularity</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="rate">Rating</option></select>
+</div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>No products match your search. Try another keyword or category.</div>
+</div></section>
+<footer class="site"><div class="wrap">
+<div class="f-grid">
+<div><h4>ShopCore</h4><p>Quality products for every category, delivered fast with easy returns.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html?cat=Fashion">Fashion</a><a href="shop.html?cat=Electronics">Electronics</a><a href="shop.html?cat=Home">Home</a><a href="shop.html?cat=Fitness">Fitness</a></div>
+<div><h4>Help</h4><a href="cart.html">Your Cart</a><a href="documentation.html">Documentation</a><a href="admin.html">Seller Admin</a></div>
+<div><h4>Contact</h4><p>support@yourstore.com<br>Mon–Sat, 9am–7pm</p></div>
+</div>
+<div class="copy">© 2026 Your Store. Built with the ShopCore template.</div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/919999999999?text=Hi!%20I%20have%20a%20question%20about%20a%20product." target="_blank" rel="noopener">WhatsApp Us</a>
+<script src="assets/js/store.js"></script>
+<script>
+const params=new URLSearchParams(location.search);
+let cat=params.get("cat")||"All";
+const cats=["All",...new Set(PRODUCTS.map(p=>p.cat))];
+const chipsEl=document.getElementById("chips");
+function renderChips(){chipsEl.innerHTML=cats.map(c=>`<button class="chip ${c===cat?"active":""}" onclick="setCat('${c}')">${c}</button>`).join("");}
+function setCat(c){cat=c;renderChips();render();}
+function render(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const sort=document.getElementById("sort").value;
+  let list=PRODUCTS.filter(p=>(cat==="All"||p.cat===cat)&&(p.name+" "+p.cat).toLowerCase().includes(q));
+  if(sort==="low")list.sort((a,b)=>a.price-b.price);
+  if(sort==="high")list.sort((a,b)=>b.price-a.price);
+  if(sort==="rate")list.sort((a,b)=>b.rating-a.rating);
+  if(sort==="pop")list.sort((a,b)=>b.reviews-a.reviews);
+  document.getElementById("grid").innerHTML=list.map(productCard).join("");
+  document.getElementById("empty").hidden=list.length>0;
+  document.getElementById("count").textContent=list.length+" products"+(cat!=="All"?" in "+cat:"");
+}
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+renderChips();render();
+</script></body></html>
